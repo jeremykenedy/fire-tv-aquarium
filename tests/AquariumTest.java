@@ -97,6 +97,34 @@ public final class AquariumTest {
                 : 0;
     }
 
+    private static void visibleSpacing() {
+        int crowded = 0;
+        for (int seed = 0; seed < 8; seed++) {
+            crowded += closePasses(new FishMotion(new java.util.Random(seed)));
+        }
+        check(
+                crowded < 8 * 120,
+                "Average fewer than one close pair per second in the default tank");
+    }
+
+    private static int closePasses(FishMotion tank) {
+        int crowded = 0;
+        for (int frame = 0; frame < 1800; frame++) {
+            tank.update(frame / 15f, .8f, false, 16);
+            if (frame % 15 != 0) continue;
+            for (int i = 0; i < 16; i++) {
+                FishMotion.Pose a = tank.pose(i);
+                for (int j = i + 1; j < 16; j++) {
+                    FishMotion.Pose b = tank.pose(j);
+                    float x = a.x - b.x;
+                    float y = a.y - b.y;
+                    if (Math.abs(x) < 1.5f && Math.abs(y) < 1) crowded++;
+                }
+            }
+        }
+        return crowded;
+    }
+
     private static void wanderingMotion() {
         FishMotion motion = new FishMotion(new java.util.Random(84));
         motion.update(0, .8f, false, 60);
@@ -428,6 +456,7 @@ public final class AquariumTest {
         distributedSwimming();
         independentPredatorWindows();
         wanderingMotion();
+        visibleSpacing();
         swimmingSpeedAndSchools();
         predatorContactAndReplenishment();
         cinematicWhaleContact();

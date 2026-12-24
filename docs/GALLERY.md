@@ -1,13 +1,12 @@
 # Screenshot gallery
 
-Captured October 22, 2026 from the signed 1.4.0 APK, SHA-256
-`5e9b482e5238e183f8d8d07eeecd0b13b7cd411948937c39a0dfbc0806ba8eba`.
-All captures are 1920x1080. The six looks and recorded footage use the Google TV
-API 34 emulator; Settings uses the physical API 30 Fire TV. Animated scenes use
-the ordinary 16-fish profile. See [Verification](VERIFICATION.md) for physical
-maximum-load pacing and the limits of these captures. The final release only
-refactors settings-update normalization; every rendering source and packaged
-artwork byte matches this captured candidate.
+Captured December 24, 2026 with the signed Aquarium 4K 1.4.0 APK.
+SHA-256 is `e47f8fb4d5922cfa4d44bfd412a106e523cdb8bb4324bbf4d4e534057cd64674`.
+
+The Google TV 14 emulator shows all six looks with the default 16 fish,
+plus the original footage in Day and Night modes. The settings panel is from
+a physical Fire OS 8 TV. All nine captures are 1920 by 1080.
+See [Verification](VERIFICATION.md) for results and limits.
 
 <!-- markdownlint-disable MD033 -->
 <table>

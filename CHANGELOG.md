@@ -1,7 +1,8 @@
 # Changelog
 
-## 1.4.0 - 2026-10-22
+## 1.4.0 - 2026-12-24
 
+- Fish anticipate crossings at different depths and adjust their course to spend less time hiding one another. Dense groups retain closer spacing.
 - Replace flat fish cards with six distinct textured fish meshes and natural or painted skins across all six looks.
 - Give sharks, humpbacks and dolphins real volume, larger species-appropriate proportions, and measured mouth positions.
 - Replace synchronized swimming rails with independent wandering, depth changes, gradual turns, pauses and loose schooling.

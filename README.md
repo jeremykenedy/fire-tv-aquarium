@@ -39,7 +39,7 @@
 | Feature | What you get | Guide |
 |---|---|---|
 | Textured 3D fish | Six distinct species with fins, depth and independent turns | [Artwork](docs/ARTWORK.md) |
-| Natural movement | Wandering, pauses, loose schools and predator escape | [Configuration](docs/CONFIGURATION.md) |
+| Natural movement | Fish steer around one another even at different depths | [Configuration](docs/CONFIGURATION.md) |
 | Larger animals | Three-dimensional sharks, humpbacks and dolphins with non-graphic feeding | [Configuration](docs/CONFIGURATION.md) |
 | Personal aquarium | Six looks, five environments, 0-60 fish, lighting, size and speed | [Configuration](docs/CONFIGURATION.md) |
 | Original footage | The original recorded aquarium loop, with Day / Night and a clock | [Configuration](docs/CONFIGURATION.md) |
@@ -117,13 +117,12 @@ an upgrade when preferences must survive. See [Installation](INSTALLATION.md).
 
 | Platform | Current verification |
 |---|---|
-| Fire TV | Physical API 30: all six looks at about 30 presented FPS with 60 Large fish, five visitors, bubbles and sunlight; actual 1080p composition; Preview / Menu / Back / Home checked |
+| Fire TV | Fire OS 7 and 8 at 1080p with about 30 presented FPS in the tested profiles. Preview, Menu and Back checked. |
 | Google TV | API 34 emulator: signed 1.4.0, six looks, recorded Day / Night footage and exact settings restoration at 1080p |
 | Android TV | Same API 23+ APK; earlier API 31 emulator checks, final 1.4.0 hardware validation still needed |
 
-A manually started normal DreamService ran for at least 45 seconds. That does
-not prove automatic inactivity activation. Vendor screensaver restrictions and
-protected idle timers require separate device checks. See [Verification](docs/VERIFICATION.md).
+The TV checks used manual preview and preserved the active screensaver on each device.
+See [Verification](docs/VERIFICATION.md) for idle and display limits.
 
 ## Screenshots
 
@@ -135,7 +134,7 @@ not the maximum-population performance fixture.
 <table>
 <tr>
 <td width="33%"><img src="art/screenshots/realistic-google-tv.png" alt="Realistic textured three-dimensional fish in the reef" width="100%"><br>Realistic</td>
-<td width="33%"><img src="art/screenshots/cartoon-google-tv.png" alt="Painted three-dimensional fish in illustrated reef scenery" width="100%"><br>Cartoon</td>
+<td width="33%"><img src="art/screenshots/original-day-google-tv.png" alt="Original daytime aquarium footage" width="100%"><br>Original footage</td>
 <td width="33%"><img src="art/screenshots/settings-fire-tv.png" alt="Aquarium settings operated with the Fire TV remote" width="100%"><br>Settings</td>
 </tr>
 </table>

@@ -77,6 +77,8 @@ final class FishMotion {
     }
 
     private void separate(int count) {
+        // Keep the same total space for silhouettes as the tank fills beyond 16 fish.
+        float clearanceSquared = 3.5f * 3.5f * 16 / Math.max(16, count);
         for (int i = 0; i < count; i++) {
             swimmers[i].escapeX = swimmers[i].escapeY = swimmers[i].escapeZ = 0;
             swimmers[i].spacingX = swimmers[i].spacingY = swimmers[i].spacingZ = 0;
@@ -90,6 +92,19 @@ final class FishMotion {
                 float dx = a.x - b.x;
                 float dy = a.y - b.y;
                 float dz = a.z - b.z;
+                // The orthographic camera hides depth. Give approaching silhouettes room to pass.
+                float nextX = dx + (a.vx - b.vx) * 1.4f;
+                float nextY = dy + (a.vy - b.vy) * .6f;
+                float gap = nextX * nextX + 2.5f * nextY * nextY;
+                if (gap < clearanceSquared) {
+                    float weight = (1 - gap / clearanceSquared) / (.8f + gap);
+                    float horizontal = nextX * weight;
+                    float vertical = nextY * weight * 3;
+                    a.spacingX += horizontal;
+                    b.spacingX -= horizontal;
+                    a.spacingY += vertical;
+                    b.spacingY -= vertical;
+                }
                 float distance = dx * dx + dy * dy + dz * dz;
                 if (distance < 6.25f) {
                     float push = 1 / Math.max(.2f, distance);
